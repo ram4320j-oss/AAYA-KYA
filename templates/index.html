@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAYA KYA? | Delivery Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">AAYA KYA?</div>
+        <span class="tagline">Your smart delivery assistant</span>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <p class="eyebrow">VOICE-FIRST RETAIL ASSISTANT</p>
+            <h1>Every delivery.<br><span>Accounted for.</span></h1>
+            <p>Verify deliveries, identify missing products and keep your shop protected.</p>
+        </section>
+
+<section class="action-card">
+    <h2>Create a New Order</h2>
+    <p>Enter the products you ordered from your supplier.</p>
+
+    <input type="text" id="supplier"
+        placeholder="Supplier name">
+
+    <div id="orderItems">
+        <div class="order-item">
+            <input type="text" class="product-name"
+                placeholder="Product name">
+
+            <input type="number" class="product-quantity"
+                placeholder="Quantity" min="1">
+
+            <input type="number" class="product-price"
+                placeholder="Unit price (₹)" min="0">
+        </div>
+    </div>
+
+    <button type="button" id="addItemBtn">
+        + Add Another Product
+    </button>
+
+    <button type="button" id="saveOrderBtn">
+        Save Order →
+    </button>
+
+    <p id="orderStatus"></p>
+</section>
+
+<section class="dashboard">
+    <h2>📊 Shop Dashboard</h2>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <h3>Total Products</h3>
+            <p id="totalProducts">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Stock Units</h3>
+            <p id="totalUnits">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Low Stock Items</h3>
+            <p id="lowStockCount">0</p>
+        </div>
+    </div>
+</section>
+
+<section class="action-card">
+    <h2>📦 Current Inventory</h2>
+    <p>View the available stock in your shop.</p>
+
+    <button type="button" id="loadStockBtn">
+        View My Inventory
+    </button>
+
+    <div id="stockResults"></div>
+</section>
+
+        <section class="action-card">
+            <h2>Let's check your delivery.</h2>
+            <p>Tell us what you received from your supplier.</p>
+
+            <button id="voiceBtn">
+                🎙 Start Voice Verification
+            </button>
+
+            <p id="voiceStatus">Ready when you are.</p>
+
+            <textarea id="transcript"
+                placeholder="Your spoken words will appear here..."></textarea>
+
+            <button id="processBtn">Verify Delivery →</button>
+        </section>
+
+        <section class="result-card" id="resultCard">
+            <h2>Verification Results</h2>
+            <div id="results"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
